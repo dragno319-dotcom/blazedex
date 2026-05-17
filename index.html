@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BlazeDex</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#b91c1c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="BlazeDex" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <h1>BlazeDex</h1>
+
+        <button id="sidebarToggle" class="sidebar-toggle">
+          ☰
+        </button>
+      </div>
+
+      <input
+        id="searchInput"
+        type="text"
+        placeholder="Search routes or Pokémon..."
+      />
+
+      <select id="seasonFilter">
+        <option value="all">All Seasons</option>
+        <option value="spring">Spring</option>
+        <option value="summer">Summer</option>
+        <option value="autumn">Autumn</option>
+        <option value="winter">Winter</option>
+      </select>
+
+      <div class="utility-grid">
+        <button id="showRoutesButton" class="utility-card nav-home">
+          Home
+        </button>
+
+        <button id="giftButton" class="utility-card nav-gifts">
+          Gifts
+        </button>
+
+        <button id="tradeButton" class="utility-card nav-trades">
+          Trades
+        </button>
+
+        <button id="legendaryButton" class="utility-card nav-legends">
+          Legends
+        </button>
+
+        <button id="routePickerButton" class="utility-card nav-routes">
+          Routes
+        </button>
+
+        <button id="dexButton" class="utility-card nav-dex">
+          Full Dex
+        </button>
+
+        <button id="exportButton" class="utility-card nav-save">
+          Save
+        </button>
+
+        <label class="utility-card file-import-label nav-load">
+          Load
+          <input id="importInput" type="file" accept=".json" />
+        </label>
+      </div>
+
+      <label class="missing-toggle">
+        <input id="missingOnlyToggle" type="checkbox" />
+        Show missing only
+      </label>
+
+      <div id="routeList" class="route-list"></div>
+    </aside>
+
+    <button id="sidebarOpenButton" class="floating-sidebar-button" aria-label="Open menu">☰</button>
+
+    <main class="content">
+      <section class="route-header">
+        <h2 id="routeTitle">BlazeDex</h2>
+      </section>
+
+      <section id="encounterContainer" class="encounter-grid"></section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js");
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "BlazeDex - Blaze Black 2 Complete Dex",
+  "short_name": "BlazeDex",
+  "description": "Offline Blaze Black 2 encounter and Pok\u00e9dex tracker.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#111827",
+  "theme_color": "#b91c1c",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
